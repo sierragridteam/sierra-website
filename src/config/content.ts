@@ -411,8 +411,8 @@ export const about = {
   contactLink: 'Contact Us',
   intro:
     'S.I.E.R.R.A — the Signal Integrity & Emergency Radio Response Alliance — is an ' +
-    'all-volunteer non-profit that builds, operates, and trains the people behind an off-grid ' +
-    'emergency communications network for the Calaveras & Tuolumne foothills.',
+    'all-volunteer 501(c)(3) non-profit that builds, operates, and trains the people behind ' +
+    'an off-grid emergency communications network for the Calaveras & Tuolumne foothills.',
   story: {
     kicker: 'Our Story',
     title: 'Founded for the next emergency.',
@@ -527,9 +527,9 @@ export const press = {
     /** The quotable description. Paragraph one is the About-page intro, verbatim. */
     boilerplate: [
       about.intro,
-      'The alliance was established in 2026 and is based in Murphys, California. It is a ' +
-        '501(c)(3) nonprofit, registered in California as a nonprofit public benefit ' +
-        'corporation, and run entirely by volunteers.',
+      'The alliance was established in 2026 and is based in Murphys, California. It is ' +
+        'registered in California as a nonprofit public benefit corporation, and run entirely ' +
+        'by volunteers.',
     ],
     nameNote:
       'Write the name with periods — S.I.E.R.R.A — and give the full name on first reference.',
