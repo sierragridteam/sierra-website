@@ -286,9 +286,20 @@ function renderSparkline(
  * floor and orange under the risk line — the one battery warning on the page, kept beside the
  * reading it qualifies rather than in a strip of its own. Unmonitored and unreadable are
  * stated in words, never as an empty bar.
+ *
+ * A monitor that reads the voltage but reports no charge (the relay, today) shows the volts.
+ * The bar's slot is kept but left blank, so the figures stay in one column: a bar is a share
+ * of full, and a voltage is not one. Nor does it take a warning tone, because the thresholds
+ * are percentages and we don't convert; the note under the table says so.
  */
 function renderBattery(health: MeshNodeHealth | null): string {
   if (!health) return `<span class="mesh-batt__none">${esc(copy.notMonitored)}</span>`;
+  if (health.percent == null && health.volts != null) {
+    return (
+      `<span class="mesh-batt"><span class="mesh-batt__bar mesh-batt__bar--blank" aria-hidden="true"></span>` +
+      `<span class="mesh-batt__pct">${health.volts.toFixed(2)} V</span></span>`
+    );
+  }
   if (health.percent == null)
     return `<span class="mesh-batt__none">${esc(copy.healthUnreadable)}</span>`;
   const pct = Math.round(health.percent);
@@ -357,7 +368,10 @@ function renderRoster(graph: MeshGraph, nowMs: number, o: MeshViewOptions): stri
     `<th scope="col" class="mesh-row__spark">24 h</th>` +
     `<th scope="col" class="mesh-row__compact"><span class="sr-only">Summary</span></th>` +
     `</tr></thead>` +
-    `<tbody>${rows.map(row).join('')}</tbody></table>`
+    `<tbody>${rows.map(row).join('')}</tbody></table>` +
+    (rows.some((r) => r.health?.percent == null && r.health?.volts != null)
+      ? `<p class="mesh-roster__note">${esc(copy.rosterVoltsNote)}</p>`
+      : '')
   );
 }
 
