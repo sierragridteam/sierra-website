@@ -374,6 +374,8 @@ export function initMeshMap(figureEl: HTMLElement, opts: MeshMapOptions): MeshMa
     if (!row) return;
     const name = displayName(row.node.name);
     const pct = row.health?.percent;
+    // A monitor that reports volts but no charge (the relay): show the volts, as the table does.
+    const volts = pct == null ? row.health?.volts : null;
     const links = linksOf(key);
     openCard(
       meshCard(
@@ -385,7 +387,9 @@ export function initMeshMap(figureEl: HTMLElement, opts: MeshMapOptions): MeshMa
             'km',
             'Farthest'
           ) +
-          metric(pct == null ? null : String(Math.round(pct)), '%', 'Battery')
+          (volts != null
+            ? metric(volts.toFixed(2), 'V', 'Battery')
+            : metric(pct == null ? null : String(Math.round(pct)), '%', 'Battery'))
       ),
       'Repeater details',
       [row.node.lng, row.node.lat],

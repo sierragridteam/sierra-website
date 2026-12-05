@@ -683,6 +683,20 @@ test('a gauge the monitor could not read is unknown, and is never "low"', () => 
   expect(h!.low).toBe(false);
 });
 
+test('a monitor that reports volts and no charge keeps its volts, and is never "low"', () => {
+  // The relay's shape on mesh_node.geojson: batteryVolts, and no batteryPercent key at all.
+  const g = buildRegionGraph(
+    fc([monitored('aaa', 'SIERRA Pinebrook Roof', { reporterId: 'relay', batteryVolts: 3.05 })]),
+    null
+  );
+  const h = deriveHealth(g.nodes[0])!;
+  expect(h.percent).toBeNull();
+  expect(h.volts).toBe(3.05);
+  // A low voltage is not converted into a charge, so it raises no warning of its own.
+  expect(h.low).toBe(false);
+  expect(h.watch).toBe(false);
+});
+
 test('an absent batteryPercentSource is treated as estimated, not as a measured reading', () => {
   const g = buildRegionGraph(fc([monitored('aaa', 'SIERRA A', { batteryPercent: 90 })]), null);
   expect(deriveHealth(g.nodes[0])!.estimated).toBe(true);
@@ -805,6 +819,26 @@ test('sorting by battery puts the weakest first and unmonitored repeaters last',
   // Unmonitored sorts LAST, never as 0% — "no reading" is not "empty", and floating it to
   // the top would invent an alarm out of a monitoring gap.
   expect(sortNodeRows(rows, 'battery').map((r) => r.node.publicKey)).toEqual(['ccc', 'aaa', 'bbb']);
+});
+
+test('sorting by battery ranks volts-only readings after charges and before no reading', () => {
+  // The relay reports volts and no charge. A voltage can't be ranked against a percentage,
+  // so those rows form their own run (lowest first) between the charges and the unmonitored.
+  const nodes = fc([
+    nodeFeature('aaa', 'SIERRA A', -120.3, 38.2, true, { admin: { batteryVolts: 4.03 } }),
+    nodeFeature('bbb', 'SIERRA B', -120.3, 38.2, true),
+    nodeFeature('ccc', 'SIERRA C', -120.3, 38.2, true, { admin: { batteryPercent: 90 } }),
+    nodeFeature('ddd', 'SIERRA D', -120.3, 38.2, true, { admin: { batteryVolts: 3.85 } }),
+    nodeFeature('eee', 'SIERRA E', -120.3, 38.2, true, { admin: { batteryPercent: null } }),
+  ]);
+  const rows = deriveNodeRows(buildRegionGraph(nodes, null), NOW);
+  expect(sortNodeRows(rows, 'battery').map((r) => r.node.publicKey)).toEqual([
+    'ccc',
+    'ddd',
+    'aaa',
+    'bbb',
+    'eee',
+  ]);
 });
 
 test('sorting by stalest puts never-heard first, then the longest silence', () => {

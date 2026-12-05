@@ -308,6 +308,11 @@
   inset: 0 auto 0 0;
   background: var(--brand-green);
 }
+/* A reading in volts keeps the bar's slot, so its figure lines up with the percentages, but
+   draws no track: an empty track would read as an empty battery. */
+.mesh-view .mesh-batt__bar--blank {
+  visibility: hidden;
+}
 .mesh-view .mesh-batt__pct {
   font-size: var(--fs-small);
   color: var(--ink-body);
@@ -327,6 +332,14 @@
 }
 .mesh-view .mesh-batt__none {
   font-size: var(--fs-label-lg);
+  color: var(--ink-muted);
+}
+.mesh-view .mesh-roster__note {
+  margin-top: var(--space-4);
+  max-width: 72ch;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label-lg);
+  line-height: var(--lh-body);
   color: var(--ink-muted);
 }
 
