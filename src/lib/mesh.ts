@@ -1045,15 +1045,20 @@ export function sortNodeRows(rows: MeshNodeRow[], sort: MeshRosterSort): MeshNod
   const byName = (a: MeshNodeRow, b: MeshNodeRow) => a.node.name.localeCompare(b.node.name);
   const copy = [...rows];
   if (sort === 'battery') {
-    // Unmonitored repeaters sort last rather than as 0% — "we have no reading" is not
-    // "empty", and floating them to the top would invent an alarm.
+    // Charges first, lowest leading; then readings in volts, lowest leading (a voltage and a
+    // percentage can't be ranked against each other, so neither is interleaved with the
+    // other); then repeaters with no reading. Those sort last rather than as 0% — "we have
+    // no reading" is not "empty", and floating them to the top would invent an alarm.
+    const reading = (r: MeshNodeRow): [number, number] => {
+      const h = r.health;
+      if (h?.percent != null) return [0, h.percent];
+      if (h?.volts != null) return [1, h.volts];
+      return [2, 0];
+    };
     return copy.sort((a, b) => {
-      const av = a.health?.percent ?? null;
-      const bv = b.health?.percent ?? null;
-      if (av == null && bv == null) return byName(a, b);
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      return av - bv || byName(a, b);
+      const [ag, av] = reading(a);
+      const [bg, bv] = reading(b);
+      return ag - bg || av - bv || byName(a, b);
     });
   }
   if (sort === 'stalest') {

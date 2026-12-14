@@ -122,6 +122,11 @@ export const mesh = {
   // true is narrower: we hear the repeater on the mesh, we just have no site telemetry from it.
   notMonitored: 'No telemetry',
   healthUnreadable: 'Gauge unread',
+  // Shown under the table when a row reads in volts: those rows carry no brass/orange warning,
+  // and a reader comparing them with the percentages should know why.
+  rosterVoltsNote:
+    'A battery shown in volts comes from a monitor that reports voltage but no charge level, ' +
+    'so the page does not flag it as low.',
   healthUnknownSub: 'Battery reporting unavailable',
   rosterEmpty:
     'The feed returned no repeaters inside the corridor for this window. That is a reading ' +
@@ -490,11 +495,12 @@ export const about = {
         heading: 'What the monitors cover.',
         body:
           'Some of our repeater sites carry a monitor that reports battery, enclosure ' +
-          'temperature and packet counters back to The Grid. The rest read "Limited ' +
-          'Telemetry" — we hear them relaying, we just have nothing from the site itself. ' +
+          'temperature and packet counters back to The Grid. The rest read "No ' +
+          'telemetry" — we hear them relaying, we just have nothing from the site itself. ' +
           'That is a gap in what we watch, not a judgement on the repeater: several of them ' +
           'are among the busiest in the corridor. Where a charge is shown it is usually ' +
-          'estimated from voltage rather than read from a gauge, and the page says so.',
+          'estimated from voltage rather than read from a gauge. Where a monitor reports ' +
+          'only the voltage, the page shows the voltage rather than guess at a charge.',
       },
     ],
     mapLink: { label: 'Open the mesh status board', href: '/mesh' },

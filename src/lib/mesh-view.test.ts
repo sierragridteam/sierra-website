@@ -158,6 +158,40 @@ test('a repeater with no monitor reads "No telemetry", never a bar or a zero', (
   expect(html).not.toContain('0%');
 });
 
+test('a monitor that reports volts but no charge shows the volts, not "Gauge unread"', () => {
+  // The relay's shape: batteryVolts, no batteryPercent key.
+  const html = view(
+    [node('aaa', 'SIERRA Pinebrook Roof', { reporterId: 'relay', batteryVolts: 4.035 })],
+    [link('aaa', 'zzz', ago(0.1))]
+  ).roster;
+  expect(html).toContain('4.04 V');
+  expect(html).not.toContain('Gauge unread');
+  // No level bar is drawn (only its blank slot), and no warning tone — the thresholds are
+  // percentages, and a voltage is not converted into one.
+  expect(html).not.toContain('mesh-batt__fill');
+  expect(html).not.toMatch(/mesh-batt--(watch|low)/);
+  // …and the page says why a volts row carries no warning.
+  expect(html).toContain('mesh-roster__note');
+});
+
+test('a monitor with neither a charge nor a voltage still reads "Gauge unread"', () => {
+  const html = view(
+    [node('aaa', 'SIERRA A', { batteryPercent: null, batteryVolts: null })],
+    [link('aaa', 'zzz', ago(0.1))]
+  ).roster;
+  expect(html).toContain('Gauge unread');
+  expect(html).not.toContain(' V<');
+});
+
+test('the volts note appears only when a row reads in volts', () => {
+  const html = view(
+    [node('aaa', 'SIERRA A', { batteryPercent: 80, batteryVolts: 4.05 })],
+    [link('aaa', 'zzz', ago(0.1))]
+  ).roster;
+  expect(html).toContain('80%');
+  expect(html).not.toContain('mesh-roster__note');
+});
+
 test('the battery figure turns brass under the watch floor and orange under the risk line', () => {
   const at = (pct: number) =>
     view([node('aaa', 'SIERRA A', { batteryPercent: pct })], [link('aaa', 'zzz', ago(0.1))]).roster;

@@ -302,6 +302,17 @@ again, and not a zero. Every battery percentage on the wire today is
 redesign dropped the expandable row that showed the voltage beside it; if the measured/estimated
 distinction needs to be visible again, it belongs in the repeater's map card.
 
+**Not every monitor sends a percentage (2026-12).** As of 2026-12-05 the relay (`reporterId`
+`relay`, `sierra-meshrelay`) reads the two Pinebrook repeaters, Forest Meadows and Eagle HQ by
+logging in over the mesh, and a MeshCore repeater's status reply carries millivolts only. So those nodes arrive with `batteryVolts` and **no** `batteryPercent` key on
+`mesh_node.geojson` (`batteryPercent: null`, `batteryPercentSource: ""` in the archive). The
+roster and the map card show **the voltage** for them. It takes no brass/orange tone, and a
+note under the table says why: the warning thresholds are percentages and the site does not
+convert a voltage into one (the cells are not known, and Eagle HQ reads 4.34 V, above a
+standard lithium cell's full charge). They draw no sparkline or chart trace, which are
+percentages. If the relay or The Grid starts sending an estimated percentage, the page uses
+it with no change here.
+
 Presence and health stay **separate numbers**: the homepage tile still counts repeaters
 _heard_, because "heard" and "healthy" are independent failure modes and collapsing them
 would make the tile mean less. The corridor's freshest example: Hathaway Pines is heard

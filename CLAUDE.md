@@ -232,7 +232,9 @@ Don't add `Co-Authored-By:` trailers naming an agent or model, or any other AI a
   (a packet carried through it) and `lastHeardAt` (its advert) — and its newest link; links are
   built from adverts only, so reading them alone showed a busy repeater as stale. Copy names
   the kind ("relayed 3 min ago", "advert 2 d ago"). Never use `updatedAt` for freshness. `UNAVAILABLE` → "Unknown", never a zero, and never an all-clear headline. No monitor
-  → **"No telemetry"**; a monitor that could not read the gauge → **"Gauge unread"**. Two
+  → **"No telemetry"**; a monitor that could not read the gauge → **"Gauge unread"**; a monitor
+  that reports volts but no charge (the relay, today) → **the volts** ("4.04 V"), with no warning tone and a note under the table saying why — the
+  thresholds are percentages and the site never converts a voltage into one. Two
   battery thresholds, deliberately: `ATTENTION_BATTERY_PCT` (20) turns a battery figure brass,
   `LOW_BATTERY_PCT` (10) turns it orange. It was 60 and fired every night — these sites
   discharge into the teens and recover after sunrise. The warning lives beside the reading;
