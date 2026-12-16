@@ -1,0 +1,112 @@
+---
+/**
+ * CookieNotice — starts analytics (src/config/analytics.ts) and asks, once, whether
+ * cookies may be used. Renders nothing in a build without the PostHog key.
+ *
+ * Until the reader allows cookies, and if they decline, visits are counted with nothing
+ * kept on the device. The answer is one cookie on sierragridteam.org, so it also holds on
+ * the members site and the Grid, which ask the same question. Any control with
+ * `data-cookie-settings` (the footer has one) asks again; such a control is revealed only
+ * where analytics runs.
+ *
+ * A bordered panel fixed to the lower left: square corners, no shadow, the flat hairline
+ * sanctioned for chrome that sits on the page.
+ */
+import Button from './Button.astro';
+import { analytics } from '@config/analytics';
+import { cookies } from '@config/content';
+---
+
+{analytics.key && (
+  <section
+    class="cookie-notice ph-no-capture"
+    aria-label={cookies.label}
+    data-cookie-notice
+    data-options={JSON.stringify(analytics)}
+    hidden
+  >
+    <p class="cookie-notice__text">{cookies.question}</p>
+    <div class="cookie-notice__actions">
+      <Button data-cookie-answer="allow">{cookies.allow}</Button>
+      <Button variant="secondary" data-cookie-answer="decline">
+        {cookies.decline}
+      </Button>
+    </div>
+  </section>
+)}
+
+<script>
+  import {
+    getConsent,
+    setConsent,
+    startAnalytics,
+    type AnalyticsOptions,
+  } from '@sierragridteam/design-system/lib/analytics';
+
+  const notice = document.querySelector<HTMLElement>('[data-cookie-notice]');
+  if (notice) {
+    startAnalytics(JSON.parse(notice.dataset.options ?? '{}') as AnalyticsOptions);
+    const settings = () => document.querySelectorAll<HTMLElement>('[data-cookie-settings]');
+    // The control that asked for the question again; focus returns to it.
+    let opener: HTMLElement | null = null;
+
+    void getConsent().then((consent) => {
+      // Not running here (a preview, a host that is not listed): ask nothing.
+      if (consent === 'off') return;
+      notice.addEventListener('click', (event) => {
+        const answer = (event.target as Element).closest<HTMLElement>('[data-cookie-answer]')
+          ?.dataset.cookieAnswer;
+        if (!answer) return;
+        setConsent(answer === 'allow');
+        const hadFocus = notice.contains(document.activeElement);
+        notice.hidden = true;
+        if (hadFocus) (opener ?? settings()[0])?.focus();
+        opener = null;
+      });
+      for (const control of settings()) {
+        control.hidden = false;
+        control.addEventListener('click', () => {
+          opener = control;
+          notice.hidden = false;
+          notice.querySelector<HTMLElement>('[data-cookie-answer]')?.focus();
+        });
+      }
+      if (consent === 'pending') notice.hidden = false;
+    });
+  }
+</script>
+
+<style>
+  .cookie-notice {
+    position: fixed;
+    left: var(--space-5);
+    bottom: var(--space-5);
+    z-index: var(--z-overlay);
+    max-width: min(30rem, calc(100vw - 2 * var(--space-5)));
+    padding: var(--space-5);
+    background: var(--surface-raised);
+    border: var(--border);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  .cookie-notice[hidden] {
+    display: none;
+  }
+
+  .cookie-notice__text {
+    font-family: var(--font-ui);
+    font-size: var(--fs-small);
+    color: var(--ink-body);
+  }
+
+  .cookie-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .cookie-notice__actions :global(.btn) {
+    padding: var(--space-3) var(--space-5);
+  }
+</style>

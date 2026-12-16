@@ -2,7 +2,8 @@
 /**
  * BaseLayout — the HTML shell every page uses. Wires fonts, global styles,
  * <head> metadata (via Seo), the skip link, the TopBar nav, the page <main>,
- * and the SiteFooter. Pages pass SEO props through.
+ * the SiteFooter and the CookieNotice (analytics; absent without its key). Pages pass SEO
+ * props through.
  *
  * Self-hosted fonts (no third-party requests): Newsreader (display/body),
  * IBM Plex Sans (UI), IBM Plex Mono (data). standard.css carries the full
@@ -19,6 +20,7 @@ import Seo from '@components/Seo.astro';
 import EmergencyBanner from '@components/EmergencyBanner.astro';
 import TopBar from '@components/TopBar.astro';
 import SiteFooter from '@components/SiteFooter.astro';
+import CookieNotice from '@components/CookieNotice.astro';
 
 interface Props {
   title: string;
@@ -73,5 +75,6 @@ const {
       <slot />
     </main>
     <SiteFooter />
+    <CookieNotice />
   </body>
 </html>

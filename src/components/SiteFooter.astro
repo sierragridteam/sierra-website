@@ -7,6 +7,7 @@
 import Logo from './Logo.astro';
 import Container from './Container.astro';
 import { site, nav, footerNav, externalLinks, donate } from '@config/site';
+import { cookies } from '@config/content';
 
 const year = site.foundingYear;
 const reg = site.registration;
@@ -72,6 +73,10 @@ const registrationLine = `Registered ${reg.jurisdiction} ${reg.type} · Entity N
         &copy; {year} {site.name}. Established {year}.
       </p>
       <p>{site.legalName}</p>
+      {/* Asks the cookie question again (CookieNotice reveals it where analytics runs). */}
+      <button class="footer__cookies" type="button" data-cookie-settings hidden>
+        {cookies.footerLabel}
+      </button>
     </div>
   </Container>
 </footer>
@@ -180,6 +185,20 @@ const registrationLine = `Registered ${reg.jurisdiction} ${reg.type} · Entity N
     font-size: var(--fs-micro);
     letter-spacing: 0.04em;
     color: var(--ink-muted);
+  }
+
+  .footer__cookies {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .footer__cookies:hover {
+    color: var(--brand-green);
   }
 
   @media (max-width: 900px) {
