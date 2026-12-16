@@ -1,0 +1,72 @@
+---
+/**
+ * CookieNotice — starts analytics (src/config/analytics.ts) and asks, once, whether
+ * cookies may be used. Renders nothing in a build without the PostHog key.
+ *
+ * Until the reader allows cookies, and if they decline, visits are counted with nothing
+ * kept on the device. The answer is one cookie on sierragridteam.org, so it also holds on
+ * the members site and the Grid, which ask the same question. Any control with
+ * `data-cookie-settings` (the footer has one) asks again; such a control is revealed only
+ * where analytics runs.
+ *
+ * A bordered panel fixed to the lower left: square corners, no shadow, the flat hairline
+ * sanctioned for chrome that sits on the page.
+ */
+import Button from './Button.astro';
+import { analytics } from '@config/analytics';
+import { cookies } from '@config/content';
+---
+
+{analytics.key && (
+  <>
+    <section
+      class="cookie-notice ph-no-capture"
+      aria-label={cookies.label}
+      data-cookie-notice
+      data-options={JSON.stringify(analytics)}
+      hidden
+    >
+      <p class="cookie-notice__text">{cookies.question}</p>
+      <div class="cookie-notice__actions">
+        <Button data-cookie-answer="allow">{cookies.allow}</Button>
+        <Button variant="secondary" data-cookie-answer="decline">
+          {cookies.decline}
+        </Button>
+      </div>
+    </section>
+    <script>
+      import '../scripts/cookie-notice';
+    </script>
+  </>
+)}
+
+<style>
+  .cookie-notice {
+    position: fixed;
+    left: var(--space-5);
+    bottom: var(--space-5);
+    z-index: var(--z-overlay);
+    max-width: min(30rem, calc(100vw - 2 * var(--space-5)));
+    padding: var(--space-5);
+    background: var(--surface-raised);
+    border: var(--border);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  .cookie-notice[hidden] {
+    display: none;
+  }
+
+  .cookie-notice__text {
+    font-family: var(--font-ui);
+    font-size: var(--fs-small);
+    color: var(--ink-body);
+  }
+
+  .cookie-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+</style>

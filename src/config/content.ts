@@ -266,6 +266,15 @@ export const emergencyBanner = {
   feedLabel: 'View the Live Feed',
 } as const;
 
+/** The cookie question (CookieNotice) and the footer control that asks it again. */
+export const cookies = {
+  label: 'Cookies',
+  question: 'May we use cookies to tell a return visit from a new one?',
+  allow: 'Allow cookies',
+  decline: 'No cookies',
+  footerLabel: 'Cookies',
+} as const;
+
 export const contact = {
   kicker: 'Contact & Volunteer',
   /** The h1, two lines on the hero's pattern (PageHead): muted, then near-black. */
