@@ -18,6 +18,6 @@ const list = (value: string | undefined) =>
 export const analytics = {
   key: env.PUBLIC_POSTHOG_KEY,
   site: 'website',
-  hosts: list(env.PUBLIC_POSTHOG_HOSTS) ?? ['sierragridteam.org', 'www.sierragridteam.org'],
+  hosts: list(env.PUBLIC_POSTHOG_HOSTS) ?? ['sierragridteam.org'],
   apiHost: env.PUBLIC_POSTHOG_API_HOST || undefined,
 };

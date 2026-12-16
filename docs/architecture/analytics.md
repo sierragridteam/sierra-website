@@ -16,10 +16,10 @@ S.I.E.R.R.A site (this one, the members site, the Grid); events from here carry
 
 ## When it runs
 
-Only in a build that has `PUBLIC_POSTHOG_KEY`, and only on `sierragridteam.org` and
-`www.sierragridteam.org`. The Deploy workflow passes the key from a repository variable
-(a PostHog project key is public). CI, `make build` and previews have none: nothing is
-rendered, loaded or sent, and the tests see the site without the notice. Events from
+Only in a build that has `PUBLIC_POSTHOG_KEY`, and only on `sierragridteam.org` (`www` redirects
+to it). The Deploy workflow passes the key from a repository variable
+(a PostHog project key is public). CI, `make build` and previews have none: the notice is not
+rendered and no page loads the analytics script (it is built, and referenced by nothing), and the tests see the site without the notice. Events from
 automated browsers are dropped.
 
 ## What is recorded
