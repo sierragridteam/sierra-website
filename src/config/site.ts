@@ -67,6 +67,11 @@ export const site = {
 
   counties: ['Calaveras County', 'Tuolumne County'] as const,
 
+  /** The organization's own profiles elsewhere: footer links and JSON-LD `sameAs`. */
+  social: {
+    facebook: 'https://www.facebook.com/profile.php?id=61597725422092',
+  },
+
   /** Fallback OG image (per-page cards are generated at /og/<slug>.png). */
   ogImage: '/og/default.png',
 } as const;

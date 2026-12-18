@@ -28,6 +28,11 @@ const registrationLine = `Registered ${reg.jurisdiction} ${reg.type} · Entity N
         <p class="footer__legal">{site.legalName}</p>
         <address class="footer__address">{site.address.line}</address>
         <p class="footer__registration">{registrationLine}</p>
+        <p class="footer__social">
+          <a href={site.social.facebook} rel="noopener external">
+            Facebook
+          </a>
+        </p>
       </div>
 
       <nav class="footer__nav" aria-label="Footer">
@@ -120,6 +125,20 @@ const registrationLine = `Registered ${reg.jurisdiction} ${reg.type} · Entity N
     font-size: var(--fs-micro);
     line-height: var(--lh-body);
     color: var(--ink-muted);
+  }
+
+  .footer__social {
+    margin-top: var(--space-4);
+  }
+  .footer__social a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    font-family: var(--font-ui);
+    font-size: var(--fs-small);
+    color: var(--ink-body);
+  }
+  .footer__social a:hover {
+    color: var(--brand-green);
   }
 
   .footer__navhead {

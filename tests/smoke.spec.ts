@@ -140,6 +140,7 @@ test('/press lists organizational releases and announcements', async ({ page }) 
   await expect(releases).not.toContainText('S.I.E.R.R.A awarded Calaveras foundation grant');
   await expect(releases).not.toContainText('How to read a Red Flag Warning');
   await expect(page.locator('footer a[href="/press"]')).toHaveCount(1);
+  await expect(page.locator('footer a[href^="https://www.facebook.com/"]')).toHaveText('Facebook');
 });
 
 test('a press release shows its full headline and the standing close', async ({ page }) => {
